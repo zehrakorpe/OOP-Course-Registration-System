@@ -1,4 +1,4 @@
-//Name: DÝlara SUNAL
+//Name: DÄ±lara SUNAL
 //Date: 26.12.2026
 //File: CourseStatus.h
 
