@@ -18,6 +18,11 @@ Assessment::Assessment(string name, double weight) {
 Assessment::~Assessment() {
 }
 
+//Returns the assessment name
+string Assessment::getName() const {
+	return name;
+}
+
 //Returns the assessment weight
 double Assessment::getWeight() const {
 	return weight;
