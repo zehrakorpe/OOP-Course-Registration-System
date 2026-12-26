@@ -1,6 +1,4 @@
-//Name: DÝlara //Name: DÝlara Sunal
-//Date: 26.12.2026
-//File: Enrollment.h
+//Name: DÄ±lara Sunal
 //Date: 26.12.2026
 //File: Enrollment.cpp
 
@@ -58,6 +56,9 @@ Student* Enrollment::getStudent() const
 //Returns score
 double Enrollment::getScore(int index) const
 {
+    if(index<0 || index>=scores.size())
+        throw std::out_of_range("Invalid index!");    
+            
     return scores[index];
 }
 
