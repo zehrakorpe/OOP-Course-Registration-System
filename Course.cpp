@@ -1,4 +1,4 @@
-//Name: DÝlara SUNAL
+//Name: DÄ±lara SUNAL
 //Date: 26.12.2026
 //File: Course.cpp
 
@@ -111,7 +111,7 @@ void Course::startGrading()
     for(int i=0; i<assessments.size(); i++)
         totalWeight+=assessments[i]->getWeight();
 
-    if(totalWeight!=100)
+    if(std::abs(totalWeight1-100)>1e-6)
         throw std::logic_error("Total of assessments weight is not 100!");
 
     status=CourseStatus::Grading;
@@ -238,5 +238,5 @@ void Course::printProperties() const
             break;
     }
 
-    std::cout<<endl;
+    std::cout<<std::endl;
 }
