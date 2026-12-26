@@ -1,6 +1,7 @@
-// Yazar: Zehra Korpe
-// Tarih: 23.12.2026
-// Notlandirma politikalari icin temel (abstract) sinif
+
+// Author: Zehra Korpe
+// Date: 23.12.2026
+// Abstract base class for grading policies
 
 #ifndef GRADINGPOLICY_H
 #define GRADINGPOLICY_H
@@ -9,13 +10,13 @@
 
 class GradingPolicy {
 public:
-    // alt siniflar duzgun silinsin diye virtual
+    // virtual destructor for proper cleanup of derived classes
     virtual ~GradingPolicy() = default;
 
-    // ortalamaya ve baraja gore harf notunu dondurur
+    // returns the letter grade based on average and pass status
     virtual std::string letterFor(double average, bool passed) const = 0;
 
-    // politikanin adini ekranda gostermek icin
+    // returns the display name of the grading policy
     virtual std::string getName() const = 0;
 };
 

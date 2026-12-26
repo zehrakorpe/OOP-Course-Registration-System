@@ -1,6 +1,6 @@
-// Yazar: Zehra Korpe
-// Tarih: 23.12.2026
-// AA-FF arasi standart harf notu politikasi
+// Author: Zehra Korpe
+// Date: 23.12.2026
+// Standard AA-FF letter grading policy
 
 #ifndef LETTERGRADING_H
 #define LETTERGRADING_H
@@ -9,10 +9,10 @@
 
 class LetterGrading : public GradingPolicy {
 public:
-    // ortalamayi AA-FF arasi harf notuna cevirir
+    // converts average to a letter grade between AA and FF
     std::string letterFor(double average, bool passed) const override;
 
-    // politikanin adini dondurur
+    // returns the display name of the policy
     std::string getName() const override;
 };
 

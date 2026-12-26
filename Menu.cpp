@@ -1,7 +1,8 @@
 
-// Yazar: Zehra Korpe
-// Tarih: 23.12.2026
-// Menu sinifi fonksiyonlari
+
+// Author: Zehra Korpe
+// Date: 23.12.2026
+// Menu class function implementations
 
 #include "Menu.h"
 #include <iostream>
@@ -24,21 +25,21 @@ void Menu::display() const {
 }
 
 int Menu::getChoice() const {
-    // secenek yoksa sonsuz donguye girmesin diye
+    // avoid infinite loop if there are no options
     if (options.empty()) {
         return -1;
     }
 
     int choice;
     while (true) {
-        cout << "Seciminiz: ";
+        cout << "Your choice: ";
         cin >> choice;
 
-        // sayi yerine harf vb. girilirse temizle
+        // clear invalid input if non-numeric value is entered
         if (cin.fail()) {
             cin.clear();
             cin.ignore(1000, '\n');
-            cout << "Lutfen gecerli bir sayi girin!" << endl;
+            cout << "Please enter a valid number!" << endl;
             continue;
         }
 
@@ -46,6 +47,6 @@ int Menu::getChoice() const {
             return choice;
         }
 
-        cout << "Gecersiz secim! Tekrar deneyin." << endl;
+        cout << "Invalid choice! Please try again." << endl;
     }
 }

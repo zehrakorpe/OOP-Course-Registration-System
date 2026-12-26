@@ -1,6 +1,6 @@
-// Yazar: Zehra Korpe
-// Tarih: 23.12.2026
-// Konsol menulerini nesne olarak tutan sinif
+// Author: Zehra Korpe
+// Date: 23.12.2026
+// Class representing console menus as objects
 
 #ifndef MENU_H
 #define MENU_H

@@ -1,6 +1,6 @@
-// Yazar: Zehra Korpe
-// Tarih: 23.12.2026
-// YT/YZ (Gecti/Kaldi) notlandirma politikasi
+// Author: Zehra Korpe
+// Date: 23.12.2026
+// Pass/Fail (YT/YZ) grading policy
 
 #ifndef PASSFAILGRADING_H
 #define PASSFAILGRADING_H
@@ -9,10 +9,10 @@
 
 class PassFailGrading : public GradingPolicy {
 public:
-    // ortalamayi YT veya YZ olarak dondurur
+    // returns YT or YZ based on average and pass status
     std::string letterFor(double average, bool passed) const override;
 
-    // politikanin adini dondurur
+    // returns the display name of the policy
     std::string getName() const override;
 };
 

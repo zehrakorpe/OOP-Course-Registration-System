@@ -1,17 +1,17 @@
-// Yazar: Zehra Korpe
-// Tarih: 23.12.2026
-// LetterGrading sinifi fonksiyonlari
+// Author: Zehra Korpe
+// Date: 23.12.2026
+// LetterGrading class function implementations
 
 #include "LetterGrading.h"
 #include <cmath>
 
 std::string LetterGrading::letterFor(double average, bool passed) const {
-    // baraj gecilmediyse ortalama kac olursa olsun FF
+    // return FF regardless of average if minimum requirement is not met
     if (!passed) {
         return "FF";
     }
 
-    // 2 ondaliga yuvarlayip harf notuna bakiyoruz
+    // round to 2 decimal places before determining letter grade
     double rounded = std::round(average * 100.0) / 100.0;
 
     if (rounded >= 90.0) return "AA";
@@ -26,5 +26,5 @@ std::string LetterGrading::letterFor(double average, bool passed) const {
 }
 
 std::string LetterGrading::getName() const {
-    return "Harf Notu (AA-FF)";
+    return "Letter Grade (AA-FF)";
 }
