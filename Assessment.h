@@ -20,6 +20,9 @@ public:
 	//Destructor
 	virtual ~Assessment();
 
+    //Returns the assessment name
+    string getName() const;
+
 	//Returns the assessment weight
     double getWeight() const;
 
