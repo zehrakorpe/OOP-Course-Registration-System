@@ -1,6 +1,4 @@
-//Name: DÝlara //Name: DÝlara Sunal
-//Date: 26.12.2026
-//File: Enrollment.h
+//Name: DÄ±lara Sunal
 //Date: 26.12.2026
 //File: Enrollment.h
 
