@@ -42,6 +42,7 @@ class Course
 
         void printGradeList() const;
         void printProperties() const;
+        void printStudentGrade(int studentID) const;
 
 
     private:
