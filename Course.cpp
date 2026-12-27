@@ -203,6 +203,7 @@ namespace {
 
         printCentered(stream.str(), width);
     }
+}
 //Displays the scores, averages and letter grades of all students
 void Course::printGradeList() const
 {
