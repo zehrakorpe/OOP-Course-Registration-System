@@ -16,7 +16,7 @@
 Student::Student(int id, const std::string& name, const std::string& username, const std::string& password, int maxCredits)
     : User(id, name, username, password), maxCredits(maxCredits) {
     if (maxCredits <= 0) {
-        throw std::invalid_argument("Maksimum kredi 0'dan buyuk olmalidir.");
+        throw std::invalid_argument("Maximum credits must be greater than 0.");
     }
 }
 
@@ -29,28 +29,28 @@ std::string Student::getRole() const {
 }
 
 void Student::printProperties() const {
-    std::cout << "[Ogrenci] ID: " << userID
-              << " | Ad Soyad: " << name
-              << " | Max Kredi: " << maxCredits << std::endl;
+    std::cout << "[Student] ID: " << userID
+              << " | Full Name: " << name
+              << " | Current total credits: " << maxCredits << std::endl;
 }
 
 void Student::showMenu(Department& dept) {
     int choice = 0;
     while (choice != 5) {
-        std::cout << "\n--- Ogrenci Menusu (" << name << ") ---\n"
-                  << "1. Dersleri listele\n"
-                  << "2. Derse kaydol\n"
-                  << "3. Dersi birak\n"
-                  << "4. Derslerimi ve notlarimi goster\n"
-                  << "5. Oturumu kapat\n"
-                  << "Seciminiz: ";
+        std::cout << "\n--- Student Menu (" << name << ") ---\n"
+                  << "1. List Courses\n"
+                  << "2. Enroll in a Course\n"
+                  << "3. Drop a Course\n"
+                  << "4. Transcript / Total Credits\n"
+                  << "5. Logout\n"
+                  << "Your choice: ";
         std::cin >> choice;
 
         // Hatali giris kontrolu
         if (std::cin.fail()) {
             std::cin.clear();
             std::cin.ignore(10000, '\n');
-            std::cout << "Gecersiz secim, lutfen bir sayi giriniz.\n";
+            std::cout << "Invalid input, please enter a number.\n";
             continue;
         }
 
@@ -60,33 +60,32 @@ void Student::showMenu(Department& dept) {
             }
             else if (choice == 2) {
                 int courseID;
-                std::cout << "Kayit olunacak ders kimligi: ";
+                std::cout << "Course ID to enroll: ";
                 std::cin >> courseID;
                 dept.enroll(this, courseID);
-                std::cout << "Islem basarili. Guncel toplam kredi: "
+                std::cout << "Enrollment successful. Current total credit: "
                           << dept.totalCredits(userID) << "/" << maxCredits << "\n";
             }
             else if (choice == 3) {
                 int courseID;
-                std::cout << "Birakilacak ders kimligi: ";
+                std::cout << "Course ID to drop: ";
                 std::cin >> courseID;
                 Course* c = dept.findCourse(courseID);
                 c->drop(userID);
-                std::cout << courseID << " numarali dersten basariyla ayrildiniz.\n";
+                std::cout << "Successfully dropped course " << courseID << ".\n";
             }
             else if (choice == 4) {
-                std::cout << "Toplam Kredi: " << dept.totalCredits(userID) << "/" << maxCredits << "\n";
-                // course kismina gore ekleme olacak
-                std::cout << "(Ders ve not detaylari Course entegrasyonu ile listelenecektir.)\n";
+                std::cout << "Total Credits: " << dept.totalCredits(userID) << "/" << maxCredits << "\n";
+                dept.printStudentTranscript(userID);
             }
             else if (choice == 5) {
-                std::cout << "Oturum kapatiliyor...\n";
+                std::cout << "Logging out...\n";
             }
             else {
-                std::cout << "Gecersiz secim!\n";
+                std::cout << "Invalid choice!\n";
             }
         } catch (const std::exception& e) {
-            std::cout << "HATA: " << e.what() << "\n";
+            std::cout << "ERROR: " << e.what() << "\n";
         }
     }
 }

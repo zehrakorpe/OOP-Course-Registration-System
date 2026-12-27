@@ -49,7 +49,7 @@ User* Department::login(const std::string& user, const std::string& pass) const 
     }
     // Listedeki tum kullanicilari gezip checkAccount sorup esleseni dondurmesi gerek
     // eslesen yoksa bu kisimda runtime_error firlatir
-    throw std::runtime_error("Kullanici adi veya sifre hatali!");
+    throw std::runtime_error("Invalid username or password!");
 }
 
 Course* Department::findCourse(int courseID) const {
@@ -60,7 +60,7 @@ Course* Department::findCourse(int courseID) const {
     }
     // Benzer sekilde bu sefer dersleri gezer ID esleseni dondurur eslesmeyen
     // icin runtime_error firlatir
-    throw std::runtime_error("Verilen ID'ye sahip ders bulunamadi!");
+    throw std::runtime_error("Course with the given ID was not found!");
 }
 
 //Butun dersleri gezip ogrencinin kayitli oldugu tum derslerin
@@ -79,7 +79,7 @@ int Department::totalCredits(int studentID) const {
 
 void Department::enroll(Student* s, int courseID) {
     if (s == nullptr) {
-        throw std::invalid_argument("Gecersiz ogrenci!");
+        throw std::invalid_argument("Invalid student!");
     }
 
     Course* c = findCourse(courseID); // Ders yoksa exception firlatir
@@ -87,24 +87,37 @@ void Department::enroll(Student* s, int courseID) {
     // Ogrencinin toplam kredisi maxCreditsi asmasiyla ilgli kontrol kismi
     int currentCredits = totalCredits(s->getID());
     if (currentCredits + c->getCredits() > s->getMaxCredits()) {
-        throw std::runtime_error("Kredi siniri asiliyor! Bu derse kaydolamazsiniz.");
+        throw std::runtime_error("Credit limit exceeded! You cannot enroll in this course.");
     }
 
     c->enroll(s);
 }
 
 void Department::listCourses() const {
-    std::cout << "\n--- " << name << " Bolumu Ders Listesi ---\n";
+    std::cout << "\n--- " << name << " Department Course List ---\n";
     for (Course* c : courses) {
         c->printProperties();
     }
 }
 
 void Department::listCoursesByInstructor(int instructorID) const {
-    std::cout << "\n--- Verdikleriniz Dersler ---\n";
+    std::cout << "\n--- Your Courses ---\n";
     for (Course* c : courses) {
         if (c->getInstructorID() == instructorID) {
             c->printProperties();
         }
     }
 }
+void Department::printStudentTranscript(int studentID) const {
+    bool found = false;
+    for (Course* c : courses) {
+        if (c->isStudentEnrolled(studentID)) {
+            c->printStudentGrade(studentID);
+            found = true;
+        }
+    }
+    if (!found) {
+        std::cout << "You are not enrolled in any courses yet.\n";
+    }
+}
+
