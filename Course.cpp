@@ -221,7 +221,7 @@ void Course::printProperties() const
     std::cout<<left<<setw(13)<<"Name: "<<name<<std::endl;
     std::cout<<left<<setw(13)<<"Credits: "<<credits<<std::endl;
     std::cout<<left<<setw(13)<<"Capacity: "<<capacity<<std::endl;
-    std::cout<<left<<setw(13)<<"Instructor: "<<instructor->getFullName()<<std::endl;
+    std::cout<<left<<setw(13)<<"Instructor: "<<instructor->getUsername()<<std::endl;
     std::cout<<left<<setw(13)<<"Status: ";
 
     switch(status) {
