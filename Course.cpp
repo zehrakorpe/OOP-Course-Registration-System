@@ -42,7 +42,7 @@ int Course::getID() const
  //Returns instructor ID
 int Course::getInstructorID() const
 {
-    return instructor->getID;
+    return instructor->getID();
 }
 //Controls whether given studentID is enrolled or not
 bool Course::isStudentEnrolled(int studentID) const
