@@ -131,7 +131,7 @@ void Course::startGrading()
     for(int i=0; i<assessments.size(); i++)
         totalWeight+=assessments[i]->getWeight();
 
-    if(std::abs(totalWeight1-100)>1e-6)
+    if(std::abs(totalWeight-100)>1e-6)
         throw std::logic_error("Total of assessments weight is not 100!");
 
     status=CourseStatus::Grading;
