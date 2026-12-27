@@ -26,6 +26,9 @@ class Course
         ~Course();
 
         int getID() const;
+        int getCredits() const;
+        int getInstructorID() const;
+        bool isStudentEnrolled(int studentID) const;
 
         void addAssessment(Assessment* a);
         void setPolicy(GradingPolicy* p);
