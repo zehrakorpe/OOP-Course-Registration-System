@@ -7,6 +7,7 @@
 #include "Student.h"
 #include "Instructor.h"
 #include "GradingPolicy.h"
+#include "User.h"
 
 #include <iostream>
 #include <stdexcept>
@@ -33,6 +34,26 @@ Course::~Course()
 int Course::getID() const
 {
     return courseID;
+}
+//Returns credits
+int Course::getCredits()
+{
+        return credits;
+}
+//Returns instructor ID
+int Course::getInstructorID() const
+{
+        return instructor->getID();
+}
+//Controls whether given studentID is enrolled to class or not
+bool Course::isStudentEnrolled(int studentID)
+{
+        for(int i=0; i<enrollments.size(); i++) {
+                if(enrollments[i].getStudent()->getID()==studentID)
+                        return true;
+        }
+        
+        return false;
 }
 //Adds assessments with weights
 void Course::addAssessment(Assessment* a)
@@ -239,4 +260,24 @@ void Course::printProperties() const
     }
 
     std::cout<<std::endl;
+}
+//Displays the given studentID's information
+void Course::printStudentGrade(int studentID) const
+{
+        for(int i=0; i<enrollments.size(); i++) {
+                if(enrollments[i].getStudent()->getID==studentID) {
+                        std::cout<<"Student: "<<enrollments[i].getStudent()->getName()<<std::endl;
+
+                        for(int j=0; j<assessments.size(); j++) {
+                                std::cout<<assessments[j]->getName()<<": "<<enrollments[i].getScore(j)<<std::endl;
+                        }
+
+                        std::cout<<"Average: "<<enrollments[i].getAverage()<<std::endl;
+                        std::cout<<"Letter Grade: "<<enrollments[i].getLetterGrade()<<std::endl;
+
+                        return;
+                }
+        }
+
+        throw std::invalid_argument("Student is not enrolled in this course!");
 }
