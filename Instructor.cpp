@@ -10,6 +10,11 @@
 #include "Course.h"
 #include <iostream>
 #include <stdexcept>
+#include "LetterGrading.h"
+#include "PassFailGrading.h"
+#include "Exam.h"
+#include "Homework.h"
+#include "Project.h"
 
 Instructor::Instructor(int id, const std::string& name, const std::string& username, const std::string& password, const std::string& title)
     : User(id, name, username, password), title(title) {}
@@ -28,7 +33,7 @@ std::string Instructor::getRole() const {
 }
 
 void Instructor::printProperties() const {
-    std::cout << "[Ogretim Elemani] ID: " << userID
+    std::cout << "[Instructor] ID: " << userID
               << " | " << title << " " << name << std::endl;
 }
 
@@ -38,22 +43,22 @@ void Instructor::printProperties() const {
 void Instructor::showMenu(Department& dept) {
     int choice = 0;
     while (choice != 8) {
-        std::cout << "\n--- Ogretim Elemani Menusu (" << title << " " << name << ") ---\n"
-                  << "1. Derslerimi goster\n"
-                  << "2. Degerlendirme ekle\n"
-                  << "3. Notlandirma politikasini degistir\n"
-                  << "4. Not girisini baslat\n"
-                  << "5. Not gir\n"
-                  << "6. Notlari kesinlestir\n"
-                  << "7. Not listesini goster\n"
-                  << "8. Oturumu kapat\n"
-                  << "Seciminiz: ";
+        std::cout << "\n--- Instructor Menu (" << title << " " << name << ") ---\n"
+                  << "1. List My Courses\n"
+                  << "2. Add Assessment\n"
+                  << "3. Change Grading Policy\n"
+                  << "4. Open Grade Entry\n"
+                  << "5. Enter Grade\n"
+                  << "6. Finalize Grades\n"
+                  << "7. Show Grade List\n"
+                  << "8. Logout\n"
+                  << "Your choice: ";
         std::cin >> choice;
 
         if (std::cin.fail()) {
             std::cin.clear();
             std::cin.ignore(10000, '\n');
-            std::cout << "Gecersiz secim, lutfen bir sayi giriniz.\n";
+            std::cout << "Invalid input, please enter a number.\n";
             continue;
         }
 
@@ -63,50 +68,106 @@ void Instructor::showMenu(Department& dept) {
             }
             else if (choice == 4) {
                 int courseID;
-                std::cout << "Ders kimligi: ";
+                std::cout << "Course ID: ";
                 std::cin >> courseID;
                 Course* c = dept.findCourse(courseID);
                 c->startGrading();
-                std::cout << courseID << " numarali ders icin not girisi baslatildi.\n";
+                std::cout << "Grade entry started for course " << courseID << ".\n";
             }
             else if (choice == 5) {
                 int courseID, studentID, index;
                 double score;
-                std::cout << "Ders ID: "; std::cin >> courseID;
-                std::cout << "Ogrenci ID: "; std::cin >> studentID;
-                std::cout << "Degerlendirme indexi (0'dan baslar): "; std::cin >> index;
-                std::cout << "Not: "; std::cin >> score;
+                std::cout << "Course ID: "; std::cin >> courseID;
+                std::cout << "Student ID: "; std::cin >> studentID;
+                std::cout << "Assessment index (starts from 0): "; std::cin >> index;
+                std::cout << "Score: "; std::cin >> score;
                 Course* c = dept.findCourse(courseID);
                 c->enterScore(studentID, index, score);
-                std::cout << "Not basariyla kaydedildi.\n";
+                std::cout << "Score saved successfully.\n";
             }
             else if (choice == 6) {
                 int courseID;
-                std::cout << "Ders kimligi: ";
+                std::cout << "Course ID: ";
                 std::cin >> courseID;
                 Course* c = dept.findCourse(courseID);
                 c->finalizeGrades();
-                std::cout << "Notlar kesinlestirildi.\n";
+                std::cout << "Grades finalized.\n";
             }
             else if (choice == 7) {
                 int courseID;
-                std::cout << "Ders kimligi: ";
+                std::cout << "Course ID: ";
                 std::cin >> courseID;
                 Course* c = dept.findCourse(courseID);
                 c->printGradeList();
             }
-            else if (choice == 2 || choice == 3) {
-                // 1. ve 2. kisilere gore ekleme yapicam
-                std::cout << "Bu islem diger grup uyelerinin siniflariyla entegrasyon asamasinda baglanacaktir.\n";
-            }
+            else if (choice == 2) {
+    int courseID, type;
+    std::string assessName;
+    double weight, extra;
+
+    std::cout << "Course ID: ";
+    std::cin >> courseID;
+    Course* c = dept.findCourse(courseID);
+
+    std::cout << "Assessment type (1: Exam, 2: Homework, 3: Project): ";
+    std::cin >> type;
+    std::cout << "Name: ";
+    std::cin >> assessName;
+    std::cout << "Weight (e.g. 0.4): ";
+    std::cin >> weight;
+
+    if (type == 1) {
+        std::cout << "Minimum passing score (minScore): ";
+        std::cin >> extra;
+        c->addAssessment(new Exam(assessName, weight, extra));
+        std::cout << "Exam added successfully.\n";
+    }
+    else if (type == 2) {
+        std::cout << "Maximum score (maxScore): ";
+        std::cin >> extra;
+        c->addAssessment(new Homework(assessName, weight, extra));
+        std::cout << "Homework added successfully.\n";
+    }
+    else if (type == 3) {
+        std::cout << "Bonus limit (bonusLimit): ";
+        std::cin >> extra;
+        c->addAssessment(new Project(assessName, weight, extra));
+        std::cout << "Project added successfully.\n";
+    }
+    else {
+        std::cout << "Invalid assessment type!\n";
+    }
+}
+else if (choice == 3) {
+    int courseID, policyChoice;
+    std::cout << "Course ID: ";
+    std::cin >> courseID;
+    Course* c = dept.findCourse(courseID);
+
+    std::cout << "Grading policy (1: Letter Grade, 2: Pass/Fail): ";
+    std::cin >> policyChoice;
+
+    if (policyChoice == 1) {
+        c->setPolicy(new LetterGrading());
+        std::cout << "Letter grading policy selected.\n";
+    }
+    else if (policyChoice == 2) {
+        c->setPolicy(new PassFailGrading());
+        std::cout << "Pass/Fail grading policy selected.\n";
+    }
+    else {
+        std::cout << "Invalid policy choice!\n";
+    }
+}
+
             else if (choice == 8) {
-                std::cout << "Oturum kapatiliyor...\n";
+                std::cout << "Logging out...\n";
             }
             else {
-                std::cout << "Gecersiz secim!\n";
+                std::cout << "Invalid choice!\n";
             }
         } catch (const std::exception& e) {
-            std::cout << "HATA: " << e.what() << "\n";
+            std::cout << "ERROR: " << e.what() << "\n";
         }
     }
 }

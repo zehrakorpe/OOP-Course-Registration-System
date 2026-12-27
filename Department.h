@@ -39,6 +39,8 @@ public:
     // yardimci listeleme methodlari
     void listCourses() const;
     void listCoursesByInstructor(int instructorID) const;
+    void printStudentTranscript(int studentID) const;
+
 };
 
 #endif // DEPARTMENT_H
