@@ -34,6 +34,26 @@ int Course::getID() const
 {
     return courseID;
 }
+//Returns credits
+int Course::getCredits()
+{
+        return credits;
+}
+//Returns instructor ID
+int Course::getInstructorID() const
+{
+        return instructor->getID();
+}
+//Controls whether given studentID is enrolled to class or not
+bool Course::isStudentEnrolled(int studentID)
+{
+        for(int i=0; i<enrollments.size(); i++) {
+                if(enrollments[i].getStudent()->getID()==studentID)
+                        return true;
+        }
+        
+        return false;
+}
 //Adds assessments with weights
 void Course::addAssessment(Assessment* a)
 {
