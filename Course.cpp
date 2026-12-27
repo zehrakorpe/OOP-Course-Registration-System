@@ -7,6 +7,7 @@
 #include "Student.h"
 #include "Instructor.h"
 #include "GradingPolicy.h"
+#include "User.h"
 
 #include <iostream>
 #include <stdexcept>
