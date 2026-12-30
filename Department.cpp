@@ -1,7 +1,7 @@
 /**
   Kevser Nar
   27.12.2026
-  Department sinifi arama giris dogrulama kredi hesabý ve ders kayit
+  Department sinifi arama giris dogrulama kredi hesabÃ½ ve ders kayit
   kurallari ile ilgili uye fonksiyonlari
 */
 
@@ -9,6 +9,7 @@
 #include "User.h"
 #include "Student.h"
 #include "Course.h"
+#include "Instructor.h"
 #include <iostream>
 #include <stdexcept>
 
@@ -119,5 +120,36 @@ void Department::printStudentTranscript(int studentID) const {
     if (!found) {
         std::cout << "You are not enrolled in any courses yet.\n";
     }
+}
+
+Instructor* Department::findInstructor(int instructorID) const {
+
+    for(User* u : users) {
+
+        Instructor* ins=dynamic_cast<Instructor*>(u);
+
+        if(ins != nullptr && ins->getID() == instructorID)
+            return ins;
+    }
+
+    throw std::runtime_error("Instructor not found!");
+}
+
+bool Department::userExists(int id) const {
+
+    for(User* u : users) {
+        if(u->getID() == id)
+            return true;
+    }
+    return false;
+}
+
+bool Department::courseExists(int id) const {
+
+    for(Course* c : courses) {
+        if(c->getID() == id)
+            return true;
+    }
+    return false;
 }
 
