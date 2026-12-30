@@ -8,6 +8,8 @@
 #include <string>
 #include <vector>
 
+class Department;
+
 class Menu {
 private:
     std::string title;
@@ -19,6 +21,7 @@ public:
     void addOption(const std::string& option);
     void display() const;
     int getChoice() const;
+    bool administration(Department& dept);
 };
 
 #endif
