@@ -14,6 +14,7 @@
 class User;
 class Student;
 class Course;
+class Instructor;
 
 class Department {
 private:
@@ -41,6 +42,11 @@ public:
     void listCoursesByInstructor(int instructorID) const;
     void printStudentTranscript(int studentID) const;
 
+    Instructor* findInstructor(int instructorID) const;
+    bool userExists(int id) const;
+    bool courseExists(int id) const;
+
 };
 
 #endif // DEPARTMENT_H
+
