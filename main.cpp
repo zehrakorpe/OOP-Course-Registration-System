@@ -93,10 +93,14 @@ int main() {
     Menu mainMenu("Main Menu");
     mainMenu.addOption("Login to System");
     mainMenu.addOption("View Course Catalog");
+    mainMenu.addOption("Administration System");
     mainMenu.addOption("Exit");
 
     int choice = 0;
-    while (choice != 3) {
+
+    bool running=true;
+
+    while (running && choice != 4) {
         std::cout << "\n";
         printLine('-');
         mainMenu.display();
@@ -126,6 +130,8 @@ int main() {
             dept.listCourses();
             printLine('=');
         } else if (choice == 3) {
+            running=mainMenu.administration(dept);
+        } else if (choice == 4) {
             std::cout << "\n+------------------------------------------------+\n";
             std::cout << "|    Thank you for using the system. Goodbye!    |\n";
             std::cout << "+------------------------------------------------+\n\n";
@@ -140,3 +146,4 @@ int main() {
 
     return 0;
 }
+
